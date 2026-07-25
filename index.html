@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catch the Ball</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(#6dd5fa,#2980b9);
+}
+
+#score{
+    position:absolute;
+    top:10px;
+    left:10px;
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+#timer{
+    position:absolute;
+    top:10px;
+    right:10px;
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+#ball{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:radial-gradient(circle,#ffeb3b,#ff9800);
+    position:absolute;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+#gameover{
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+}
+button{
+    padding:10px 20px;
+    font-size:18px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="score">Score: 0</div>
+<div id="timer">30</div>
+<div id="ball"></div>
+
+<div id="gameover">
+<h1>Game Over!</h1>
+<p id="final"></p>
+<button onclick="restart()">Play Again</button>
+</div>
+
+<script>
+const ball=document.getElementById("ball");
+const scoreText=document.getElementById("score");
+const timerText=document.getElementById("timer");
+const gameover=document.getElementById("gameover");
+const final=document.getElementById("final");
+
+let score=0;
+let time=30;
+let playing=true;
+
+function moveBall(){
+    if(!playing) return;
+
+    let x=Math.random()*(window.innerWidth-80);
+    let y=Math.random()*(window.innerHeight-80);
+
+    ball.style.left=x+"px";
+    ball.style.top=y+"px";
+}
+
+ball.onclick=function(){
+    if(!playing) return;
+    score++;
+    scoreText.innerHTML="Score: "+score;
+    moveBall();
+};
+
+moveBall();
+
+let mover=setInterval(moveBall,700);
+
+let countdown=setInterval(()=>{
+    time--;
+    timerText.innerHTML=time;
+
+    if(time<=0){
+        clearInterval(countdown);
+        clearInterval(mover);
+        playing=false;
+        ball.style.display="none";
+        final.innerHTML="Your score: <b>"+score+"</b>";
+        gameover.style.display="block";
+    }
+},1000);
+
+function restart(){
+    location.reload();
+}
+</script>
+
+</body>
+</html>
